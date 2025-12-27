@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang='ko'>
+    <head>
+        <meta charset="UTF-8"/>
+        <title>Button A/B test</title>
+    </head>
+    <body>
+        <h1>버튼 A/B 테스트</h1>
+
+        <button id ='ab-button' style="font-size:20px; padding:10px 20px;">
+            로딩중..
+        </button>
+    </body>
+
+    <script>
+        let currentButtonId = null;
+
+        async function loadButton() {
+            const res = await fetch("/experiment/select");
+            const data = await res.json();
+
+            currentButtonId = data.buttonId;
+
+            const btn = document.getElementById('ab-button');
+            btn.innerText = "버튼" + data.buttonId;
+        }
+
+        document.getElementById('ab-button').addEventListener("click", async() => {
+                await fetch(`/experiment/click`, {
+                    method: "POST",
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({buttonId: currentButtonId})
+                }).then( () => {
+                    console.log("클릭 결과 기록됨!");
+                    location.reload();
+                }
+                );
+            }
+        )
+
+        loadButton();
+    </script>
+</html>

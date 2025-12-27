@@ -1,0 +1,9 @@
+spring:
+    application:
+        name: buttonabtest
+
+    devtools:
+        restart:
+            enabled: true
+        livereload:
+            enabled: true
