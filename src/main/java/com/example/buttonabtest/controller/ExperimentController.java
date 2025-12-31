@@ -1,17 +1,15 @@
 package com.example.buttonabtest.controller;
 
 import java.util.Map;
-
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-
 import com.example.buttonabtest.domain.BanditState;
 import com.example.buttonabtest.dto.ClickRequest;
+import com.example.buttonabtest.dto.MetricResponse;
 import com.example.buttonabtest.service.BanditService;
-
 import lombok.AllArgsConstructor;
 
 
@@ -34,9 +32,13 @@ public class ExperimentController {
     }
 
     @GetMapping("/state")
-    public Map<Long, BanditState> state(){
+    public Map<Long, BanditState> state() {
         return banditService.getStates();
     }
-    
-    
+
+    @GetMapping("/metrics")
+    public MetricResponse metrics() {
+        return banditService.getMetrics();
+    }
+
 }
